@@ -1,0 +1,22 @@
+[package]
+name = "sigmaos-dpkg-name"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "dpkg-name-compatible .deb renamer to the underscores convention"
+
+[lib]
+name = "sigmaos_dpkg_name"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dpkg-name"
+path = "src/main.rs"
+
+[dependencies]
+sigmaos-dpkg-scan = { path = "../SigmaOS-dpkg-scan" }
+sigmaos-dpkg-architecture = { path = "../SigmaOS-dpkg-architecture" }
+
+[dev-dependencies]
+flate2 = "1.1.11"
+sigmaos-equivs = { path = "../SigmaOS-equivs" }

@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-name"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-name-compatible .deb/.udeb renamer to the underscores convention"
+upstream = []
+
+[contract]
+provides = ["dpkg-name", "sigmaos-dpkg-name"]
+depends_on = ["SigmaOS-dpkg-scan", "SigmaOS-dpkg-architecture"]
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x"
+next_milestone = "Package-Type extension edge cases, perl-die errno fidelity for exotic failures"
