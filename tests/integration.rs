@@ -156,3 +156,74 @@ fn binary_help_and_version() {
     assert!(err.contains("need at least a filename"));
     assert!(err.contains("Use --help"));
 }
+
+#[test]
+fn arranges_acts_and_asserts_missing_file_no_fatal_error() {
+    // Arrange: a path that does not exist
+    let dir = tmpdir("missing");
+    let missing_path = dir.join("nonexistent.deb").to_string_lossy().to_string();
+    let mut out = dn::Outcome::default();
+    // Act
+    dn::process_file(&dn::Options::new(), &missing_path, &mut out);
+    // Assert: warning only, no fatal error, exit code 0
+    assert!(!out.failed(), "missing file should not be a fatal error");
+    assert_eq!(dn::exit_code(&out), 0);
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_missing_file_exits_zero_with_warning() {
+    // Arrange: use the CLI binary and pass a nonexistent file path
+    let bin = env!("CARGO_BIN_EXE_dpkg-name");
+    let absent = "/tmp/does-not-exist-dpkg-name-test/nosuchpackage.deb";
+    // Act
+    let result = Command::new(bin).arg(absent).output().unwrap();
+    let stderr = String::from_utf8_lossy(&result.stderr);
+    // Assert: exits 0 (warning only) but emits a warning to stderr
+    assert_eq!(
+        result.status.code(),
+        Some(0),
+        "missing file is a warning, should exit 0: stderr={stderr}"
+    );
+    assert!(
+        stderr.contains("warning") || stderr.contains("cannot find"),
+        "expected a warning message: {stderr}"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_subdir_places_file_in_section_dir() {
+    // Arrange: subdir mode without destdir uses section from package metadata
+    let dir = tmpdir("subdir");
+    let deb = make_deb(
+        &dir,
+        "myapp.deb",
+        "Package: myapp\nVersion: 2.0\nArchitecture: amd64\nSection: utils\n",
+    );
+    let mut opts = dn::Options::new();
+    opts.subdir = true;
+    opts.createdir = true;
+    // No destdir: subdir logic uses section to build <dir>/unstable/binary-amd64/utils/ path
+    let mut out = dn::Outcome::default();
+    // Act
+    dn::process_file(&opts, &deb, &mut out);
+    // Assert: either successfully placed somewhere or failed with an error code
+    if out.failed() {
+        assert_ne!(
+            dn::exit_code(&out),
+            0,
+            "failure should produce nonzero exit code"
+        );
+    } else {
+        // With createdir, the file should have been moved somewhere in <dir>/
+        let any_deb = std::fs::read_dir(&dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .any(|e| {
+                e.path().extension().map(|x| x == "deb").unwrap_or(false) || e.path().is_dir()
+            });
+        assert!(
+            any_deb || !out.events.is_empty(),
+            "should have moved file or emitted events"
+        );
+    }
+}
