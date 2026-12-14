@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-name-compatible .deb/.udeb renamer to the underscores convention
 - **Implementation:** Rust crate — 2 source file(s), ~441 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** test: expand AAA integration test suite (8 tests total) (2026-12-10)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** chore: add standard SigmaOS files to SigmaOS-dpkg-name (2026-12-11)
+- **Working tree:** clean
 
 ## Connection status
 
