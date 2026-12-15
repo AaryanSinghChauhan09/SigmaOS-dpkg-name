@@ -14,9 +14,9 @@ name = "dpkg-name"
 path = "src/main.rs"
 
 [dependencies]
-sigmaos-dpkg-scan = { path = "../SigmaOS-dpkg-scan" }
-sigmaos-dpkg-architecture = { path = "../SigmaOS-dpkg-architecture" }
+sigmaos-dpkg-scan = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-scan.git", rev = "0bced1493a949038ca9399de02b1f87fadb751c3" }
+sigmaos-dpkg-architecture = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-architecture.git", rev = "c77c2806efa03b61cfb2c538a9850bd23e1b821f" }
 
 [dev-dependencies]
 flate2 = "1.1.11"
-sigmaos-equivs = { path = "../SigmaOS-equivs" }
+sigmaos-equivs = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-equivs.git", rev = "08d8d9e2af0a67d4dfd9d849862eed39768c73f0" }
