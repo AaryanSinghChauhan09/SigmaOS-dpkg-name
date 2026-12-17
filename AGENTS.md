@@ -36,3 +36,7 @@ cargo fmt --check
   `unstable/binary-<arch>/<sec>`.
 - Differential-verified: 11/11 scenario sequences identical vs real
   dpkg-name (stdout, stderr, rc, filesystem state).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-name-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
