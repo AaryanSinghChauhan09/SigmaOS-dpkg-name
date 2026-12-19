@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-name-maintenance
-description: Maintain SigmaOS-dpkg-name (system): dpkg-name-compatible .deb/.udeb renamer to the underscores convention
+description: "Maintain SigmaOS-dpkg-name (system): dpkg-name-compatible .deb/.udeb renamer to the underscores convention"
 ---
 
 # SigmaOS-dpkg-name Maintenance & Parity Skill
