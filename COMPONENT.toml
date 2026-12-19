@@ -12,5 +12,5 @@ depends_on = ["SigmaOS-dpkg-scan", "SigmaOS-dpkg-architecture"]
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x"
+test_evidence = "cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x; tests/build-deb.sh: dpkg-deb pack + --help"
 next_milestone = "Package-Type extension edge cases, perl-die errno fidelity for exotic failures"

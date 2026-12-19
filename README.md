@@ -25,6 +25,18 @@ identical diagnostics, exit codes (including the perl-`die` errno
 quirk), subdir pool layout, symlink/overwrite/create-dir behavior,
 and corrupt-archive passthrough messages.
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-dpkg-name_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS
+Debian overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The
+binary installs as `/usr/bin/sigmaos-dpkg-name` — deliberately **not**
+`/usr/bin/dpkg-name` — so it cannot collide with `dpkg-dev`. Depends:
+`libc6` (control parsing and arch detection are in-process via
+`sigmaos-dpkg-scan`/`sigmaos-dpkg-architecture`). `tests/build-deb.sh`
+verifies the package. Flags: `--debug`, `--output=DIR`,
+`--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+
 ## Build & Test
 
 ```sh

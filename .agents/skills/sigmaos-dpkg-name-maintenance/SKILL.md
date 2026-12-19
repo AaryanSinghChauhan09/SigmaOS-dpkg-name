@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-name` code, manifests, tests, or
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `dpkg-name`, `sigmaos-dpkg-name`
 - **Depends On:** `SigmaOS-dpkg-scan`, `SigmaOS-dpkg-architecture`
-- **Test Evidence:** cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x
+- **Test Evidence:** cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-dpkg-name` (never `/usr/bin/dpkg-name`, dpkg-dev collision)
 - **Next Milestone:** Package-Type extension edge cases, perl-die errno fidelity for exotic failures
 
 ## 2. Source of Truth
