@@ -88,3 +88,16 @@ systems:
    current as Debian point releases land; bump `COMPONENT.toml`
    `next_milestone` when a gate flips.
 
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** Package-Type extension edge cases, perl-die errno fidelity for exotic failures
+- **Test evidence:** cargo test; 11/11 differential scenarios vs real dpkg-name 1.22.x; tests/build-deb.sh: dpkg-deb pack + --help
+- Declared next milestone: Package-Type extension edge cases, perl-die errno fidelity for exotic failures
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
