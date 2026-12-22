@@ -3,7 +3,7 @@ name = "sigmaos-dpkg-name"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "dpkg-name-compatible .deb renamer to the underscores convention"
+description = "dpkg-name-compatible .deb/.udeb renamer to the underscores convention"
 
 [lib]
 name = "sigmaos_dpkg_name"
