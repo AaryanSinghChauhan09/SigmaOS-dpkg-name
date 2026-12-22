@@ -6,7 +6,7 @@ dpkg-name-compatible .deb/.udeb renamer to the underscores convention
 
 SigmaOS-dpkg-name is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-name` `sigmaos-dpkg-name`
+**Provides:** `dpkg-name`, `sigmaos-dpkg-name`
 
 **Depends on:** `SigmaOS-dpkg-scan` `SigmaOS-dpkg-architecture`
 
