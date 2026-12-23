@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "dpkg-name-compatible .deb/.udeb renamer to the underscores convention"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
